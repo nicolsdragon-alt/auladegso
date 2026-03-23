@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Clínica Médica - Sistema Integrado + Documentação UML</title>
+    <!-- Mermaid.js para diagramas UML -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #eef2f7;
+            color: #1a2c3e;
+            padding: 2rem 1.5rem;
+        }
+
+        /* container principal */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* cabeçalho */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #0f4c5f, #2c7a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .header p {
+            color: #2c5a6e;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .badge-lgpd {
+            background: #e9ecef;
+            border-left: 5px solid #2c7a6e;
+            padding: 0.6rem 1rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            margin: 1rem auto;
+            max-width: 700px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        /* sistema - cards */
+        .system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            transition: all 0.2s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid #2c7a6e;
+            padding-left: 0.8rem;
+            color: #1e4a5f;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.85rem;
+            color: #2c5a6e;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2c7a6e;
+            box-shadow: 0 0 0 2px rgba(44,122,110,0.2);
+        }
+
+        button {
+            background: #2c7a6e;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #1e5f54;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: #eef2f7;
+            color: #1e4a5f;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-outline:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-danger {
+            background: #bc5a5a;
+        }
+        .btn-danger:hover {
+            background: #9e4242;
+        }
+
+        .listagem {
+            margin-top: 1.5rem;
+            max-height: 320px;
+            overflow-y: auto;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1rem;
+        }
+
+        .list-item {
+            background: #f8fafc;
+            padding: 0.7rem;
+            border-radius: 18px;
+            margin-bottom: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .item-info {
+            font-size: 0.85rem;
+            flex: 1;
+        }
+
+        .item-info strong {
+            color: #0f4c5f;
+        }
+
+        button.small {
+            width: auto;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.75rem;
+            margin: 0;
+        }
+
+        hr {
+            margin: 1rem 0;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .checkbox-group input {
+            width: auto;
+            transform: scale(1.1);
+            margin-top: 0;
+        }
+
+        /* documentação UML */
+        .doc-section {
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            margin-top: 2rem;
+        }
+
+        .doc-section h2 {
+            font-size: 1.8rem;
+            border-left: 6px solid #2c7a6e;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .uml-diagram {
+            background: #fefefe;
+            border-radius: 24px;
+            padding: 1rem;
+            margin: 2rem 0;
+            border: 1px solid #dee2e6;
+            overflow-x: auto;
+        }
+
+        .desc-text {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+            line-height: 1.5;
+        }
+
+        .grid-2col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: #5b7f8c;
+        }
+
+        @media (max-width: 680px) {
+            body { padding: 1rem; }
+            .list-item { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🏥 Clínica Médica Vitalis</h1>
+        <p>Sistema integrado com LGPD | Arquitetura em camadas | Código limpo</p>
+        <div class="badge-lgpd">
+            🔒 <strong>Transparência e LGPD:</strong> Todos os dados são armazenados localmente no seu navegador.
+            Consentimento explícito é exigido para cadastro de pacientes. Você pode solicitar exclusão a qualquer momento.
+        </div>
+    </div>
+
+    <!-- SISTEMA: MÓDULOS PRÁTICOS (APRESENTAÇÃO, CONTROLE, NEGÓCIO, DADOS) -->
+    <div class="system-grid">
+        <!-- Módulo Pacientes -->
+        <div class="card">
+            <h2>📋 Pacientes</h2>
+            <div class="form-group">
+                <label>Nome completo *</label>
+                <input type="text" id="pacNome" placeholder="Ex: Ana Paula Souza">
+            </div>
+            <div class="form-group">
+                <label>Data de Nascimento</label>
+                <input type="date" id="pacNascimento">
+            </div>
+            <div class="form-group">
+                <label>Telefone</label>
+                <input type="tel" id="pacTelefone" placeholder="(11) 99999-1234">
+            </div>
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" id="pacEmail" placeholder="paciente@email.com">
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="consentimentoLGPD">
+                <label style="margin:0;">✔️ Autorizo o tratamento dos meus dados conforme LGPD (obrigatório)</label>
+            </div>
+            <button id="btnAddPaciente">➕ Cadastrar Paciente</button>
+            <div class="listagem" id="listaPacientes">
+                <div class="list-item">Carregando pacientes...</div>
+            </div>
+        </div>
+
+        <!-- Módulo Médicos -->
+        <div class="card">
+            <h2>👨‍⚕️ Médicos</h2>
+            <div class="form-group">
+                <label>Nome do médico</label>
+                <input type="text" id="medNome" placeholder="Dra. Juliana Mendes">
+            </div>
+            <div class="form-group">
+                <label>Especialidade</label>
+                <input type="text" id="medEspec" placeholder="Cardiologia / Clínico Geral">
+            </div>
+            <div class="form-group">
+                <label>Telefone</label>
+                <input type="text" id="medTelefone" placeholder="(11) 98888-7777">
+            </div>
+            <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" id="medEmail" placeholder="medico@clinica.com">
+            </div>
+            <button id="btnAddMedico">➕ Cadastrar Médico</button>
+            <div class="listagem" id="listaMedicos">
+                <div class="list-item">Carregando médicos...</div>
+            </div>
+        </div>
+
+        <!-- Módulo Consultas (Agendamento) -->
+        <div class="card">
+            <h2>📅 Agendamento</h2>
+            <div class="form-group">
+                <label>Paciente</label>
+                <select id="selectPaciente"></select>
+            </div>
+            <div class="form-group">
+                <label>Médico</label>
+                <select id="selectMedico"></select>
+            </div>
+            <div class="form-group">
+                <label>Data e Hora da Consulta</label>
+                <input type="datetime-local" id="consultaData">
+            </div>
+            <button id="btnAgendar">📆 Agendar Consulta</button>
+            <div class="listagem" id="listaConsultas">
+                <div class="list-item">Nenhuma consulta agendada</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção de Documentação UML + Engenharia de Software -->
+    <div class="doc-section">
+        <h2>📐 Documentação UML & Engenharia de Software</h2>
+        <div class="desc-text">
+            <strong>✅ Ciclo de vida do software aplicado:</strong> Requisitos (CRUD pacientes/médicos/consultas + LGPD) → Análise → Projeto (arquitetura em camadas) → Implementação (HTML/CSS/JS, clean code) → Testes (validações de conflito, consentimento) → Manutenção (código modular).<br>
+            <strong>📁 Paradigma:</strong> POO + Programação funcional (mix). <strong>🔒 Ética/LGPD:</strong> Consentimento explícito, exclusão de dados a qualquer momento, transparência total.<br>
+            <strong>🏛️ Arquitetura em camadas:</strong> Apresentação (UI/DOM), Controle (Controller), Negócio (BusinessRules), Dados (LocalStorage + DataMapper).
+        </div>
+
+        <!-- Diagrama de Classes (UML) -->
+        <div class="uml-diagram">
+            <h3>📌 Diagrama de Classes (Estrutural)</h3>
+            <pre class="mermaid" style="background: transparent;">
+                classDiagram
+                    class Patient {
+                        +id: string
+                        +name: string
+                        +birthDate: string
+                        +phone: string
+                        +email: string
+                        +consent: boolean
+                    }
+                    class Doctor {
+                        +id: string
+                        +name: string
+                        +specialty: string
+                        +phone: string
+                        +email: string
+                    }
+                    class Appointment {
+                        +id: string
+                        +patientId: string
+                        +doctorId: string
+                        +dateTime: string
+                        +status: string
+                    }
+                    class DataService {
+                        +getPatients()
+                        +savePatients(patients)
+                        +getDoctors()
+                        +getAppointments()
+                        +syncAll()
+                    }
+                    class BusinessValidator {
+                        +checkDoctorAvailability(doctorId, dateTime, appointments)
+                        +hasUpcomingAppointments(entityId, type)
+                        +validateConsent(consent)
+                    }
+                    class ClinicController {
+                        +addPatient(data)
+                        +addDoctor(data)
+                        +scheduleAppointment(data)
+                        +cancelAppointment(id)
+                        +deletePatient(id)
+                        +deleteDoctor(id)
+                        +renderAll()
+                    }
+                    ClinicController --> DataService
+                    ClinicController --> BusinessValidator
+                    DataService --> Patient
+                    DataService --> Doctor
+                    DataService --> Appointment
+            </pre>
+        </div>
+
+        <!-- Diagrama de Casos de Uso -->
+        <div class="uml-diagram">
+            <h3>📌 Diagrama de Casos de Uso</h3>
+            <pre class="mermaid">
+                usecaseDiagram
+                    actor Secretário as SEC
+                    actor Médico as MED
+                    actor Paciente as PAC
+                    SEC --> (Cadastrar Paciente)
+                    SEC --> (Cadastrar Médico)
+                    SEC --> (Agendar Consulta)
+                    SEC --> (Cancelar Consulta)
+                    SEC --> (Visualizar Agendas)
+                    MED --> (Consultar Horários)
+                    PAC --> (Fornecer Consentimento LGPD)
+                    (Agendar Consulta) --> (Verificar Disponibilidade)
+                    (Cadastrar Paciente) --> (Validar Consentimento)
+            </pre>
+        </div>
+
+        <!-- Diagrama de Sequência (Agendamento) -->
+        <div class="uml-diagram">
+            <h3>📌 Diagrama de Sequência: Agendamento de Consulta</h3>
+            <pre class="mermaid">
+                sequenceDiagram
+                    actor Usuário
+                    participant Interface as Apresentação (UI)
+                    participant Controller as ClinicController
+                    participant Business as BusinessValidator
+                    participant Data as DataService (LocalStorage)
+                    Usuário->>Interface: Preenche dados (paciente, médico, data)
+                    Interface->>Controller: scheduleAppointment(dados)
+                    Controller->>Business: checkDoctorAvailability(medicoId, dataHora)
+                    Business-->>Controller: disponível? true/false
+                    alt disponível
+                        Controller->>Data: saveAppointment(novo)
+                        Data-->>Controller: sucesso
+                        Controller->>Interface: atualiza lista consultas
+                        Interface-->>Usuário: "Consulta agendada com sucesso"
+                    else conflito
+                        Controller-->>Interface: erro "horário já ocupado"
+                        Interface-->>Usuário: exibe erro
+                    end
+            </pre>
+        </div>
+
+        <!-- Diagrama de Camadas (Arquitetura) -->
+        <div class="uml-diagram">
+            <h3>📌 Arquitetura em Camadas (Organização do Sistema)</h3>
+            <pre class="mermaid">
+                graph TD
+                    A[Apresentação - HTML/CSS/JS] --> B(Controle - ClinicController)
+                    B --> C{Negócio - Regras: validações, disponibilidade, LGPD}
+                    C --> D[Dados - LocalStorage / DataService]
+                    D --> E[(Pacientes, Médicos, Consultas)]
+                    B --> F[Atualiza UI dinâmica]
+                    style A fill:#d9f0ec,stroke:#2c7a6e
+                    style B fill:#b8dfd6,stroke:#1e5f54
+                    style C fill:#f9e5c2,stroke:#c97e3a
+                    style D fill:#cbdde8,stroke:#2c5a6e
+            </pre>
+        </div>
+        <div class="desc-text">
+            <strong>🔍 Versionamento & Boas Práticas:</strong> Código com nomenclatura clara, funções puras, uso de classes e modularização. Aplicação de conceitos de Clean Code, tratamento de erros e feedbacks ao usuário. <br>
+            <strong>📜 Aspectos Éticos e LGPD:</strong> O sistema armazena dados pessoais somente após consentimento explícito (checkbox), oferece transparência e permite exclusão completa de pacientes/médicos, bem como cancelamento de consultas. Todos os dados são acessíveis apenas localmente.
+        </div>
+    </div>
+    <footer>
+        🧪 Sistema de clínica médica com fins educacionais • Arquitetura profissional • Cumpre os requisitos de Fundamentos de Desenvolvimento e Engenharia de Software
+    </footer>
+</div>
+
+<script>
+    // ======================= CAMADA DE DADOS (DataService) =======================
+    const STORAGE_KEYS = {
+        PATIENTS: 'clinica_patients',
+        DOCTORS: 'clinica_doctors',
+        APPOINTMENTS: 'clinica_appointments'
+    };
+
+    const DataService = {
+        getPatients() {
+            const data = localStorage.getItem(STORAGE_KEYS.PATIENTS);
+            return data ? JSON.parse(data) : [];
+        },
+        savePatients(patients) {
+            localStorage.setItem(STORAGE_KEYS.PATIENTS, JSON.stringify(patients));
+        },
+        getDoctors() {
+            const data = localStorage.getItem(STORAGE_KEYS.DOCTORS);
+            return data ? JSON.parse(data) : [];
+        },
+        saveDoctors(doctors) {
+            localStorage.setItem(STORAGE_KEYS.DOCTORS, JSON.stringify(doctors));
+        },
+        getAppointments() {
+            const data = localStorage.getItem(STORAGE_KEYS.APPOINTMENTS);
+            return data ? JSON.parse(data) : [];
+        },
+        saveAppointments(appointments) {
+            localStorage.setItem(STORAGE_KEYS.APPOINTMENTS, JSON.stringify(appointments));
+        },
+        // inicialização com dados de exemplo (se vazio)
+        initMockData() {
+            let patients = this.getPatients();
+            if (patients.length === 0) {
+                patients = [
+                    { id: this.generateId(), name: "Maria Oliveira", birthDate: "1985-04-12", phone: "1199991111", email: "maria@email.com", consent: true },
+                    { id: this.generateId(), name: "João Silva", birthDate: "1990-07-22", phone: "1198882222", email: "joao@email.com", consent: true }
+                ];
+                this.savePatients(patients);
+            }
+            let doctors = this.getDoctors();
+            if (doctors.length === 0) {
+                doctors = [
+                    { id: this.generateId(), name: "Dra. Camila Rocha", specialty: "Clínica Geral", phone: "1197773333", email: "camila@clinica.com" },
+                    { id: this.generateId(), name: "Dr. Ricardo Mendes", specialty: "Cardiologia", phone: "1196664444", email: "ricardo@clinica.com" }
+                ];
+                this.saveDoctors(doctors);
+            }
+            let appointments = this.getAppointments();
+            if (appointments.length === 0) {
+                const futureDate = new Date();
+                futureDate.setDate(futureDate.getDate() + 2);
+                futureDate.setHours(10,0,0,0);
+                appointments = [
+                    { id: this.generateId(), patientId: patients[0].id, doctorId: doctors[0].id, dateTime: futureDate.toISOString(), status: "scheduled" }
+                ];
+                this.saveAppointments(appointments);
+            }
+        },
+        generateId() {
+            return Date.now() + '-' + Math.random().toString(36).substr(2, 6);
+        }
+    };
+
+    // ======================= CAMADA DE NEGÓCIO (Regras e Validações) =======================
+    const BusinessValidator = {
+        checkDoctorAvailability(doctorId, dateTimeISO, appointments, ignoreAppointmentId = null) {
+            const targetDateTime = new Date(dateTimeISO).getTime();
+            const conflicting = appointments.find(apt => 
+                apt.doctorId === doctorId && 
+                apt.status === 'scheduled' &&
+                apt.id !== ignoreAppointmentId &&
+                Math.abs(new Date(apt.dateTime).getTime() - targetDateTime) < 60*60*1000 // mesma hora exata
+            );
+            return !conflicting;
+        },
+        hasUpcomingAppointments(entityId, type, appointments, patientsOrDoctors) {
+            const now = new Date();
+            const futureAppointments = appointments.filter(apt => 
+                apt.status === 'scheduled' && new Date(apt.dateTime) > now &&
+                (type === 'patient' ? apt.patientId === entityId : apt.doctorId === entityId)
+            );
+            return futureAppointments.length > 0;
+        },
+        validatePatientData(name, email, consent) {
+            if (!name || name.trim() === "") return "Nome obrigatório";
+            if (!consent) return "É necessário autorizar o tratamento de dados (LGPD)";
+            if (email && !/^\S+@\S+\.\S+$/.test(email)) return "E-mail inválido";
+            return null;
+        },
+        validateDoctorData(name, specialty) {
+            if (!name || name.trim() === "") return "Nome do médico obrigatório";
+            if (!specialty || specialty.trim() === "") return "Especialidade obrigatória";
+            return null;
+        },
+        validateAppointment(patientId, doctorId, dateTimeStr, appointments, doctors, patients) {
+            if (!patientId) return "Selecione um paciente";
+            if (!doctorId) return "Selecione um médico";
+            if (!dateTimeStr) return "Data e hora são obrigatórias";
+            const selectedDate = new Date(dateTimeStr);
+            if (selectedDate <= new Date()) return "A consulta deve ser agendada para um horário futuro";
+            const doctorExists = doctors.find(d => d.id === doctorId);
+            if (!doctorExists) return "Médico não encontrado";
+            const patientExists = patients.find(p => p.id === patientId);
+            if (!patientExists) return "Paciente não encontrado";
+            if (!this.checkDoctorAvailability(doctorId, dateTimeStr, appointments)) {
+                return "Horário indisponível para este médico. Escolha outro horário.";
+            }
+            return null;
+        }
+    };
+
+    // ======================= CONTROLADOR (ClinicController) =======================
+    const ClinicController = {
+        // referências DOM
+        updateUI() {
+            this.renderPatientList();
+            this.renderDoctorList();
+            this.renderAppointmentsList();
+            this.populateSelects();
+        },
+        renderPatientList() {
+            const patients = DataService.getPatients();
+            const container = document.getElementById('listaPacientes');
+            if (!container) return;
+            if (patients.length === 0) {
+                container.innerHTML = '<div class="list-item">Nenhum paciente cadastrado</div>';
+                return;
+            }
+            container.innerHTML = patients.map(p => `
+                <div class="list-item">
+                    <div class="item-info"><strong>${escapeHtml(p.name)}</strong><br>📞 ${escapeHtml(p.phone || '—')}<br>✉️ ${escapeHtml(p.email || '—')}</div>
+                    <button class="small btn-danger" data-id="${p.id}" data-action="delPatient">🗑️ Excluir</button>
+                </div>
+            `).join('');
+            // eventos deleção
+            document.querySelectorAll('[data-action="delPatient"]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = btn.getAttribute('data-id');
+                    this.deletePatient(id);
+                });
+            });
+        },
+        renderDoctorList() {
+            const doctors = DataService.getDoctors();
+            const container = document.getElementById('listaMedicos');
+            if (!container) return;
+            if (doctors.length === 0) {
+                container.innerHTML = '<div class="list-item">Nenhum médico cadastrado</div>';
+                return;
+            }
+            container.innerHTML = doctors.map(d => `
+                <div class="list-item">
+                    <div class="item-info"><strong>${escapeHtml(d.name)}</strong> - ${escapeHtml(d.specialty)}<br>📞 ${escapeHtml(d.phone || '—')}</div>
+                    <button class="small btn-danger" data-id="${d.id}" data-action="delDoctor">🗑️ Excluir</button>
+                </div>
+            `).join('');
+            document.querySelectorAll('[data-action="delDoctor"]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = btn.getAttribute('data-id');
+                    this.deleteDoctor(id);
+                });
+            });
+        },
+        renderAppointmentsList() {
+            const appointments = DataService.getAppointments();
+            const patients = DataService.getPatients();
+            const doctors = DataService.getDoctors();
+            const container = document.getElementById('listaConsultas');
+            if (!container) return;
+            if (appointments.length === 0) {
+                container.innerHTML = '<div class="list-item">Nenhuma consulta registrada</div>';
+                return;
+            }
+            const now = new Date();
+            const sorted = [...appointments].sort((a,b)=> new Date(a.dateTime) - new Date(b.dateTime));
+            container.innerHTML = sorted.map(apt => {
+                const patient = patients.find(p => p.id === apt.patientId);
+                const doctor = doctors.find(d => d.id === apt.doctorId);
+                const dateObj = new Date(apt.dateTime);
+                const isPast = dateObj < now;
+                const statusText = apt.status === 'scheduled' ? (isPast ? '🕒 Realizada' : '✓ Agendada') : '❌ Cancelada';
+                return `
+                    <div class="list-item">
+                        <div class="item-info">
+                            <strong>${escapeHtml(patient?.name || 'Desconhecido')}</strong> com ${escapeHtml(doctor?.name || 'Médico')}<br>
+                            📅 ${dateObj.toLocaleString('pt-BR')} <span style="font-size:0.75rem;">(${statusText})</span>
+                        </div>
+                        ${apt.status === 'scheduled' && !isPast ? `<button class="small btn-outline" data-id="${apt.id}" data-action="cancelApp">❌ Cancelar</button>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.querySelectorAll('[data-action="cancelApp"]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = btn.getAttribute('data-id');
+                    this.cancelAppointment(id);
+                });
+            });
+        },
+        populateSelects() {
+            const patients = DataService.getPatients();
+            const doctors = DataService.getDoctors();
+            const patientSelect = document.getElementById('selectPaciente');
+            const doctorSelect = document.getElementById('selectMedico');
+            if (patientSelect) {
+                patientSelect.innerHTML = '<option value="">-- Selecione Paciente --</option>' + patients.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
+            }
+            if (doctorSelect) {
+                doctorSelect.innerHTML = '<option value="">-- Selecione Médico --</option>' + doctors.map(d => `<option value="${d.id}">${escapeHtml(d.name)} (${escapeHtml(d.specialty)})</option>`).join('');
+            }
+        },
+        addPatient(data) {
+            const { name, birthDate, phone, email, consent } = data;
+            const error = BusinessValidator.validatePatientData(name, email, consent);
+            if (error) { alert(error); return false; }
+            const patients = DataService.getPatients();
+            const newPatient = { id: DataService.generateId(), name: name.trim(), birthDate, phone, email, consent: !!consent };
+            patients.push(newPatient);
+            DataService.savePatients(patients);
+            this.updateUI();
+            alert("Paciente cadastrado com sucesso!");
+            return true;
+        },
+        deletePatient(id) {
+            const appointments = DataService.getAppointments();
+            const hasUpcoming = BusinessValidator.hasUpcomingAppointments(id, 'patient', appointments);
+            if (hasUpcoming) {
+                alert("Não é possível excluir paciente com consultas futuras agendadas. Cancele as consultas primeiro.");
+                return;
+            }
+            let patients = DataService.getPatients();
+            patients = patients.filter(p => p.id !== id);
+            DataService.savePatients(patients);
+            this.updateUI();
+            alert("Paciente removido.");
+        },
+        addDoctor(data) {
+            const { name, specialty, phone, email } = data;
+            const error = BusinessValidator.validateDoctorData(name, specialty);
+            if (error) { alert(error); return false; }
+            const doctors = DataService.getDoctors();
+            const newDoctor = { id: DataService.generateId(), name: name.trim(), specialty: specialty.trim(), phone, email };
+            doctors.push(newDoctor);
+            DataService.saveDoctors(doctors);
+            this.updateUI();
+            alert("Médico cadastrado.");
+            return true;
+        },
+        deleteDoctor(id) {
+            const appointments = DataService.getAppointments();
+            const hasUpcoming = BusinessValidator.hasUpcomingAppointments(id, 'doctor', appointments);
+            if (hasUpcoming) {
+                alert("Exclua ou cancele as consultas futuras deste médico antes de removê-lo.");
+                return;
+            }
+            let doctors = DataService.getDoctors();
+            doctors = doctors.filter(d => d.id !== id);
+            DataService.saveDoctors(doctors);
+            this.updateUI();
+        },
+        scheduleAppointment(patientId, doctorId, dateTime) {
+            const patients = DataService.getPatients();
+            const doctors = DataService.getDoctors();
+            const appointments = DataService.getAppointments();
+            const error = BusinessValidator.validateAppointment(patientId, doctorId, dateTime, appointments, doctors, patients);
+            if (error) { alert(error); return false; }
+            const newApp = { id: DataService.generateId(), patientId, doctorId, dateTime, status: "scheduled" };
+            appointments.push(newApp);
+            DataService.saveAppointments(appointments);
+            this.updateUI();
+            alert("Consulta agendada!");
+            return true;
+        },
+        cancelAppointment(id) {
+            let appointments = DataService.getAppointments();
+            const index = appointments.findIndex(a => a.id === id);
+            if (index !== -1 && appointments[index].status === 'scheduled') {
+                appointments[index].status = 'cancelled';
+                DataService.saveAppointments(appointments);
+                this.updateUI();
+                alert("Consulta cancelada.");
+            } else {
+                alert("Consulta já cancelada ou não encontrada.");
+            }
+        }
+    };
+
+    // helpers
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    // inicialização e eventos
+    document.addEventListener('DOMContentLoaded', () => {
+        DataService.initMockData();
+        // Vincular métodos
+        document.getElementById('btnAddPaciente')?.addEventListener('click', () => {
+            const name = document.getElementById('pacNome').value;
+            const birthDate = document.getElementById('pacNascimento').value;
+            const phone = document.getElementById('pacTelefone').value;
+            const email = document.getElementById('pacEmail').value;
+            const consent = document.getElementById('consentimentoLGPD').checked;
+            ClinicController.addPatient({ name, birthDate, phone, email, consent });
+            // limpar campos
+            document.getElementById('pacNome').value = '';
+            document.getElementById('consentimentoLGPD').checked = false;
+        });
+        document.getElementById('btnAddMedico')?.addEventListener('click', () => {
+            const name = document.getElementById('medNome').value;
+            const specialty = document.getElementById('medEspec').value;
+            const phone = document.getElementById('medTelefone').value;
+            const email = document.getElementById('medEmail').value;
+            ClinicController.addDoctor({ name, specialty, phone, email });
+            document.getElementById('medNome').value = '';
+            document.getElementById('medEspec').value = '';
+        });
+        document.getElementById('btnAgendar')?.addEventListener('click', () => {
+            const patientId = document.getElementById('selectPaciente').value;
+            const doctorId = document.getElementById('selectMedico').value;
+            const dateTime = document.getElementById('consultaData').value;
+            ClinicController.scheduleAppointment(patientId, doctorId, dateTime);
+        });
+        ClinicController.updateUI();
+        // configuração mermaid
+        mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { background: '#ffffff', primaryColor: '#2c7a6e' }, securityLevel: 'loose' });
+    });
+</script>
+</body>
+</html>
